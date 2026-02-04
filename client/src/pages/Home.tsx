@@ -1,266 +1,353 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Play, Star, Zap, Layout, Monitor } from "lucide-react";
+import { ArrowUpLeft, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ContactForm } from "@/components/ContactForm";
 import { useServices } from "@/hooks/use-services";
 import { useProjects } from "@/hooks/use-projects";
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
 };
 
 const staggerContainer = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.2
-    }
+    transition: { staggerChildren: 0.15 }
   }
-};
-
-// Icons map for services since we store strings in DB
-const iconMap: Record<string, any> = {
-  "strategy": Star,
-  "creative": Zap,
-  "marketing": Layout,
-  "digital": Monitor
 };
 
 export default function Home() {
   const { data: services, isLoading: servicesLoading } = useServices();
   const { data: projects, isLoading: projectsLoading } = useProjects();
 
-  const featuredProjects = projects?.filter(p => p.isFeatured).slice(0, 3);
-
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
+    <div className="min-h-screen bg-background" dir="rtl">
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center pt-20 px-4">
-        {/* Background Gradients */}
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px] translate-x-1/2 translate-y-1/2" />
-
-        <div className="container mx-auto relative z-10 text-center">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-            className="max-w-4xl mx-auto space-y-8"
+      {/* Hero Section - Hamah Style */}
+      <section className="min-h-screen flex flex-col items-center justify-center relative px-4">
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="text-center max-w-4xl mx-auto"
+        >
+          <motion.p variants={fadeInUp} className="text-muted-foreground text-lg mb-4">
+            وكالــة إبداعيّـــة
+          </motion.p>
+          
+          <motion.h1 
+            variants={fadeInUp} 
+            className="text-6xl md:text-8xl lg:text-9xl font-bold mb-8 tracking-tight"
           >
-            <motion.div variants={fadeInUp} className="inline-block px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm">
-              <span className="text-primary font-medium text-sm">وكالة إبداعية سعودية</span>
-            </motion.div>
+            أولـــون
+          </motion.h1>
 
-            <motion.h1 variants={fadeInUp} className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tighter">
-              نخلّي براندك <span className="text-gradient-primary">يصير</span> <br />
-              له صوت قوي
-            </motion.h1>
-
-            <motion.p variants={fadeInUp} className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              في أولون نجمع بين الاستراتيجية والإبداع عشان نبني لك علامة تجارية تخلي الناس يتذكرونك.
-            </motion.p>
-
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-              <Link href="/contact">
-                <Button className="h-14 px-8 text-lg rounded-full bg-white text-black hover:bg-white/90 font-bold w-full sm:w-auto">
-                  خلنا نشتغل سوا
-                </Button>
-              </Link>
-              <Link href="/portfolio">
-                <Button variant="outline" className="h-14 px-8 text-lg rounded-full border-white/20 hover:bg-white/10 font-bold w-full sm:w-auto">
-                  شوف شغلنا
-                  <ArrowLeft className="mr-2 h-5 w-5" />
-                </Button>
-              </Link>
-            </motion.div>
+          <motion.div variants={fadeInUp} className="flex items-center justify-center gap-8 text-muted-foreground mb-8">
+            <span>منذ ٢٠٢٠</span>
+            <span className="w-1 h-1 bg-primary rounded-full"></span>
+            <span>الإبداع + التقنية</span>
           </motion.div>
-        </div>
+
+          <motion.p 
+            variants={fadeInUp} 
+            className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+          >
+            نقدم جيل جديد من الحلول التسويقية والتواصلية. حل ذكي مبني على بيانات دقيقة، مغلّف بإبداع يخلق أثر.
+          </motion.p>
+        </motion.div>
 
         {/* Scroll Indicator */}
         <motion.div 
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1, y: [0, 10, 0] }}
-          transition={{ delay: 2, duration: 2, repeat: Infinity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/30"
+          animate={{ opacity: 1, y: [0, 8, 0] }}
+          transition={{ delay: 1.5, duration: 2, repeat: Infinity }}
+          className="absolute bottom-12 text-muted-foreground"
         >
-          <div className="w-6 h-10 border-2 border-current rounded-full flex justify-center p-1">
-            <div className="w-1 h-2 bg-current rounded-full" />
-          </div>
+          <ChevronDown className="w-8 h-8" />
         </motion.div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="py-24 bg-white/5 relative">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                className="relative rounded-2xl overflow-hidden shadow-2xl"
-              >
-                {/* Abstract tech/creative agency image */}
-                <img 
-                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" 
-                  alt="Team meeting" 
-                  className="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700"
+      {/* Services Section */}
+      <section id="services" className="py-24 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl font-bold mb-4 text-center"
+          >
+            خدمـاتنــــا
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-muted-foreground text-center mb-16 text-lg"
+          >
+            نقدم لك حلول متكاملة تخلي براندك يوصل للناس
+          </motion.p>
+
+          {/* Service Categories */}
+          <div className="space-y-16">
+            {/* Creative Services */}
+            <div>
+              <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span className="text-primary">خدمات</span> إبداعية
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <ServiceCard 
+                  emoji="🪄" 
+                  title="حملات إبداعية" 
+                  titleEn="Creative Campaign"
+                  description="نصمم أفكار جريئة تبقى في الذاكرة، نروي قصتك بأسلوب أصيل وملهم."
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent" />
-                
-                <div className="absolute bottom-8 right-8 left-8">
-                  <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
-                      <Play className="w-6 h-6 text-white ml-1 fill-white" />
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-lg">قصة أولون</p>
-                      <p className="text-white/60 text-sm">شوف كيف نشتغل</p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+                <ServiceCard 
+                  emoji="🤖" 
+                  title="تجارب بالذكاء الاصطناعي" 
+                  titleEn="AI-Driven Concept"
+                  description="نستشرف المستقبل اليوم، نوظّف الذكاء الاصطناعي لخلق تجارب تفاعلية متقدمة."
+                />
+                <ServiceCard 
+                  emoji="🐦‍🔥" 
+                  title="تجارب إبداعيّة" 
+                  titleEn="Creative Experiences"
+                  description="نحوّل علامتك إلى تجربة حيّة، نبتكر لحظات استثنائية تترك أثر عميق."
+                />
+              </div>
             </div>
 
-            <div className="space-y-8">
-              <h2 className="text-4xl md:text-5xl font-bold">
-                رؤية تتجاوز <br />
-                <span className="text-primary">توقعاتك</span>
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                أسسنا "أولون" عشان نكون شريكك الاستراتيجي اللي يفهمك. نحن نآمن إن الإبداع مو بس شكل حلو، هو أداة تحل مشاكل وتحقق نمو.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                فريقنا يجمع بين خبرة محلية ومعايير عالمية، عشان نقدم لك حلول تناسب السوق السعودي وتنافس عالمياً.
-              </p>
-              
-              <div className="grid grid-cols-2 gap-8 pt-4">
-                <div>
-                  <h3 className="text-4xl font-bold text-white mb-2">+50</h3>
-                  <p className="text-muted-foreground">مشروع مكتمل</p>
-                </div>
-                <div>
-                  <h3 className="text-4xl font-bold text-white mb-2">100%</h3>
-                  <p className="text-muted-foreground">رضا العملاء</p>
-                </div>
+            {/* Strategy Services */}
+            <div>
+              <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span className="text-primary">خدمات</span> استراتيجية
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <ServiceCard 
+                  emoji="✒️" 
+                  title="أبحاث السوق" 
+                  titleEn="Market Research"
+                  description="نفهم جمهورك بعمق، نكشف الفرص الخفية ونقدّم رؤى قابلة للتطبيق."
+                />
+                <ServiceCard 
+                  emoji="📊" 
+                  title="استراتيجية التواصل" 
+                  titleEn="Communication Strategy"
+                  description="نبني استراتيجيات متينة تُسمع صوتك بوضوح، نضع خطة تواصل شاملة."
+                />
+                <ServiceCard 
+                  emoji="🎲" 
+                  title="حملات اختبارية" 
+                  titleEn="A/B Testing"
+                  description="نختبر، نتعلّم، نحسّن. نتخذ قرارات مبنية على بيانات حقيقية."
+                />
+              </div>
+            </div>
+
+            {/* Production Services */}
+            <div>
+              <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span className="text-primary">خدمات</span> الإنتاج
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <ServiceCard 
+                  emoji="🎬" 
+                  title="الإنتاج السينمائي" 
+                  titleEn="Cinematic Production"
+                  description="نُحوّل الرؤى إلى واقع بصري ساحر، نصنع محتوى يأسر العيون والقلوب."
+                />
+                <ServiceCard 
+                  emoji="📽️" 
+                  title="إنتاج AI" 
+                  titleEn="AI Video Production"
+                  description="نكسر حدود الإنتاج التقليدي، نستخدم التقنيات المتقدمة لنصنع المستحيل."
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Services Section */}
-      <section id="services" className="py-24">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center mb-16 max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">وش نقدم لك؟</h2>
-            <p className="text-muted-foreground text-lg">نقدم لك حلول متكاملة تغطي كل اللي تحتاجه لعلامتك التجارية</p>
+      {/* Works Section */}
+      <section id="works" className="py-24 px-4 bg-card/30">
+        <div className="container mx-auto max-w-6xl">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl font-bold mb-16 text-center"
+          >
+            أعمـــــال مختَــــارة
+          </motion.h2>
+
+          <div className="space-y-8">
+            {projectsLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {[1, 2, 3, 4].map(i => (
+                  <div key={i} className="h-80 rounded-2xl bg-card animate-pulse" />
+                ))}
+              </div>
+            ) : (
+              projects?.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="group relative bg-card rounded-2xl overflow-hidden border border-border/50 hover:border-primary/30 transition-all duration-500"
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-2">
+                    <div className="p-8 lg:p-12 flex flex-col justify-center">
+                      <h3 className="text-2xl md:text-3xl font-bold mb-4">{project.title}</h3>
+                      <p className="text-muted-foreground leading-relaxed mb-6">{project.description}</p>
+                      {project.client && (
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <span>العميل:</span>
+                          <span className="text-foreground font-medium">{project.client}</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="relative h-64 lg:h-auto overflow-hidden">
+                      <img 
+                        src={project.imageUrl} 
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              ))
+            )}
           </div>
 
-          {servicesLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3].map(i => (
-                <div key={i} className="h-64 rounded-2xl bg-white/5 animate-pulse" />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {services?.map((service, index) => {
-                const Icon = iconMap[service.icon] || Star;
-                return (
-                  <motion.div
-                    key={service.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group glass-card p-8 rounded-2xl hover:bg-white/10 transition-all duration-300 border-white/5 hover:border-primary/30"
-                  >
-                    <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform duration-300">
-                      <Icon className="w-7 h-7" />
-                    </div>
-                    <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors">{service.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{service.description}</p>
-                  </motion.div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Featured Projects */}
-      <section className="py-24 bg-white/5">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="flex justify-between items-end mb-16">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">شوف شغلنا</h2>
-              <p className="text-muted-foreground text-lg">مختارات من أقوى مشاريعنا</p>
-            </div>
+          <div className="text-center mt-12">
             <Link href="/portfolio">
-              <Button variant="link" className="text-primary text-lg hidden md:flex items-center gap-2 hover:no-underline hover:opacity-80">
+              <Button variant="outline" className="rounded-full px-8 h-12 text-lg border-border/50 hover:border-primary/50">
                 شوف كل الأعمال
-                <ArrowLeft className="w-5 h-5" />
+                <ArrowUpLeft className="mr-2 h-5 w-5" />
               </Button>
             </Link>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredProjects?.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="group relative rounded-2xl overflow-hidden aspect-[4/5] cursor-pointer"
-              >
-                <img 
-                  src={project.imageUrl} 
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                  <span className="text-primary text-sm font-bold tracking-widest uppercase mb-2">{project.category}</span>
-                  <h3 className="text-2xl font-bold text-white mb-2">{project.title}</h3>
-                  <p className="text-white/80 line-clamp-2">{project.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-          
-          <div className="mt-8 text-center md:hidden">
-            <Link href="/portfolio">
-              <Button className="w-full" variant="outline">شوف كل الأعمال</Button>
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* CTA / Contact Section */}
-      <section id="contact" className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-primary/5" />
-        <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="max-w-4xl mx-auto glass-card rounded-3xl p-8 md:p-16 border border-white/10">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">عندك فكرة مشروع؟</h2>
-              <p className="text-muted-foreground text-lg">خلنا نحول فكرتك لواقع. عبّي النموذج وراح نتواصل معك بأسرع وقت.</p>
+      {/* About Section */}
+      <section id="about" className="py-24 px-4">
+        <div className="container mx-auto max-w-4xl">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl font-bold mb-8 text-center"
+          >
+            /قصتنـا
+          </motion.h2>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="space-y-6 text-lg text-muted-foreground leading-relaxed text-center"
+          >
+            <p>
+              تأسست "أولون" كوكالة إبداعية في عام ٢٠٢٠، نقدم خدمات متكاملة في بناء الاستراتيجيات التسويقية، وصناعة الحملات والإعلانات الإبداعية، وإنتاج المحتوى الإبداعي، والتسويق الرقمي.
+            </p>
+            <p>
+              رؤيتنا أن نكون شريك لتعظيم الصورة الذهنية لعملائنا من خلال حلول تواصلية وتسويقية تخلق رسائل مؤثرة وتلهم الأفعال وتحرك المشاعر لتحقيق مستهدفاتهم.
+            </p>
+            <p>
+              نؤمن إن الإبداع مو بس شكل حلو، هو أداة تحل مشاكل وتحقق نمو. فريقنا يجمع بين خبرة محلية ومعايير عالمية، عشان نقدم لك حلول تناسب السوق السعودي وتنافس عالمياً.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="grid grid-cols-3 gap-8 mt-16 text-center"
+          >
+            <div>
+              <h3 className="text-4xl md:text-5xl font-bold text-primary mb-2">+٥٠</h3>
+              <p className="text-muted-foreground">مشروع مكتمل</p>
             </div>
-            
-            <ContactForm />
-          </div>
+            <div>
+              <h3 className="text-4xl md:text-5xl font-bold text-primary mb-2">+٣٠</h3>
+              <p className="text-muted-foreground">عميل سعيد</p>
+            </div>
+            <div>
+              <h3 className="text-4xl md:text-5xl font-bold text-primary mb-2">١٠٠٪</h3>
+              <p className="text-muted-foreground">رضا العملاء</p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 px-4 bg-primary/5">
+        <div className="container mx-auto max-w-3xl text-center">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl font-bold mb-6"
+          >
+            عندك مشروع؟
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-xl text-muted-foreground mb-8"
+          >
+            خلنا نحول فكرتك لواقع
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+          >
+            <Link href="/contact">
+              <Button className="h-14 px-10 text-lg rounded-full">
+                تواصل معنا
+                <ArrowUpLeft className="mr-2 h-5 w-5" />
+              </Button>
+            </Link>
+          </motion.div>
         </div>
       </section>
 
       <Footer />
     </div>
+  );
+}
+
+function ServiceCard({ emoji, title, titleEn, description }: { 
+  emoji: string; 
+  title: string; 
+  titleEn: string;
+  description: string;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="group bg-card/50 border border-border/50 rounded-2xl p-6 hover:border-primary/30 hover:bg-card transition-all duration-300"
+    >
+      <div className="text-4xl mb-4">{emoji}</div>
+      <h4 className="text-xl font-bold mb-1">{title}</h4>
+      <p className="text-sm text-primary mb-3">{titleEn}</p>
+      <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
+    </motion.div>
   );
 }

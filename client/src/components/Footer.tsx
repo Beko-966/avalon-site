@@ -1,65 +1,52 @@
 import { Link } from "wouter";
-import { Twitter, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Twitter, Instagram, Linkedin } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-secondary/30 pt-20 pb-10 border-t border-white/5">
+    <footer dir="rtl" className="bg-card/50 pt-16 pb-8 border-t border-border/50">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-          <div className="space-y-4">
-            <Link href="/" className="text-3xl font-bold tracking-tighter text-white">
-              <span className="text-primary">أولون</span>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          <div className="md:col-span-2 space-y-4">
+            <Link href="/" className="text-3xl font-bold tracking-tight">
+              أولـون
             </Link>
-            <p className="text-muted-foreground leading-relaxed">
-              شريكك الإبداعي اللي يخلي براندك يصير له صوت قوي. نقدم لك حلول مبتكرة تجمع بين الاستراتيجية والإبداع.
+            <p className="text-muted-foreground leading-relaxed max-w-md">
+              وكالة إبداعية سعودية. نقدم جيل جديد من الحلول التسويقية والتواصلية. حل ذكي مبني على بيانات دقيقة، مغلّف بإبداع يخلق أثر.
             </p>
+            <div className="flex gap-4 pt-4">
+              <a href="#" className="w-10 h-10 rounded-full bg-card border border-border/50 flex items-center justify-center hover:border-primary/50 hover:text-primary transition-all">
+                <Twitter className="w-4 h-4" />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-card border border-border/50 flex items-center justify-center hover:border-primary/50 hover:text-primary transition-all">
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-card border border-border/50 flex items-center justify-center hover:border-primary/50 hover:text-primary transition-all">
+                <Linkedin className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-6 text-white">روابط سريعة</h4>
+            <h4 className="font-bold text-lg mb-6">روابط سريعة</h4>
             <ul className="space-y-3">
-              <li><Link href="/#about" className="text-muted-foreground hover:text-primary transition-colors">من نحن</Link></li>
-              <li><Link href="/#services" className="text-muted-foreground hover:text-primary transition-colors">خدماتنا</Link></li>
-              <li><Link href="/portfolio" className="text-muted-foreground hover:text-primary transition-colors">أعمالنا</Link></li>
+              <li><a href="/#about" className="text-muted-foreground hover:text-primary transition-colors">عن أولون</a></li>
+              <li><a href="/#services" className="text-muted-foreground hover:text-primary transition-colors">خدماتنا</a></li>
+              <li><a href="/#works" className="text-muted-foreground hover:text-primary transition-colors">أعمالنا</a></li>
               <li><Link href="/contact" className="text-muted-foreground hover:text-primary transition-colors">تواصل معنا</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-6 text-white">تواصل معنا</h4>
-            <ul className="space-y-4">
-              <li className="flex items-center gap-3 text-muted-foreground">
-                <Mail className="w-5 h-5 text-primary" />
-                <span>hello@olon.sa</span>
-              </li>
-              <li className="flex items-center gap-3 text-muted-foreground">
-                <Phone className="w-5 h-5 text-primary" />
-                <span>+966 11 123 4567</span>
-              </li>
-              <li className="flex items-center gap-3 text-muted-foreground">
-                <MapPin className="w-5 h-5 text-primary" />
-                <span>الرياض، المملكة العربية السعودية</span>
-              </li>
+            <h4 className="font-bold text-lg mb-6">تواصل معنا</h4>
+            <ul className="space-y-3 text-muted-foreground">
+              <li>hello@olon.sa</li>
+              <li>+966 11 123 4567</li>
+              <li>الرياض، المملكة العربية السعودية</li>
             </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold text-lg mb-6 text-white">تابعنا</h4>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/5 text-center text-muted-foreground text-sm">
+        <div className="pt-8 border-t border-border/50 text-center text-muted-foreground text-sm">
           <p>&copy; {new Date().getFullYear()} وكالة أولون. جميع الحقوق محفوظة.</p>
         </div>
       </div>

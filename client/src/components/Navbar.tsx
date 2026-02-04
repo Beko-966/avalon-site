@@ -5,11 +5,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "./ui/button";
 
 const links = [
-  { href: "/", label: "الرئيسية" },
-  { href: "/#about", label: "من نحن" },
-  { href: "/#services", label: "خدماتنا" },
-  { href: "/portfolio", label: "أعمالنا" },
-  { href: "/contact", label: "تواصل معنا" },
+  { href: "/", label: "الرئيسيّة" },
+  { href: "/#about", label: "عن أولون" },
+  { href: "/#services", label: "خدمات" },
+  { href: "/#works", label: "أعمال" },
+  { href: "/contact", label: "تواصل" },
 ];
 
 export function Navbar() {
@@ -25,13 +25,14 @@ export function Navbar() {
 
   return (
     <nav
+      dir="rtl"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-background/80 backdrop-blur-lg border-b border-border/50 py-4" : "bg-transparent py-6"
+        scrolled ? "bg-background/90 backdrop-blur-md border-b border-border/50 py-4" : "bg-transparent py-6"
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold tracking-tighter text-white">
-          <span className="text-primary">أولون</span>
+        <Link href="/" className="text-2xl font-bold tracking-tight">
+          أولـون
         </Link>
 
         {/* Desktop Menu */}
@@ -41,23 +42,25 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               className={`text-sm font-medium transition-colors hover:text-primary ${
-                location === link.href ? "text-primary" : "text-white/80"
+                location === link.href ? "text-primary" : "text-muted-foreground"
               }`}
             >
               {link.label}
             </a>
           ))}
-          <Link href="/contact">
-            <Button className="bg-white text-black hover:bg-white/90 rounded-full px-6 font-bold">
-              ابدأ مشروعك
-            </Button>
-          </Link>
+          <a 
+            href="#" 
+            className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
+          >
+            الملف التعريفي ↖
+          </a>
         </div>
 
         {/* Mobile Toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 text-white hover:text-primary transition-colors"
+          className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
+          data-testid="button-mobile-menu"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -78,16 +81,17 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="text-lg font-medium text-white/80 hover:text-primary transition-colors"
+                  className="text-lg font-medium text-muted-foreground hover:text-primary transition-colors"
                 >
                   {link.label}
                 </a>
               ))}
-              <Link href="/contact" onClick={() => setIsOpen(false)}>
-                <Button className="w-full bg-primary text-white mt-4 py-6 text-lg">
-                  ابدأ مشروعك
-                </Button>
-              </Link>
+              <a 
+                href="#"
+                className="text-lg font-medium text-muted-foreground hover:text-primary transition-colors"
+              >
+                الملف التعريفي ↖
+              </a>
             </div>
           </motion.div>
         )}
