@@ -17,11 +17,11 @@ export default function Contact() {
             className="space-y-8"
           >
             <h1 className="text-5xl md:text-6xl font-bold leading-tight">
-              لنتحدث عن <br />
-              <span className="text-primary">مشروعك القادم</span>
+              خلنا نسولف عن <br />
+              <span className="text-primary">مشروعك الجاي</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
-              نحن هنا للإجابة على استفساراتك ومناقشة كيف يمكننا مساعدة علامتك التجارية على النمو.
+              نحن هنا نجاوب على أي سؤال عندك ونناقش كيف نقدر نساعد براندك يكبر.
             </p>
 
             <div className="space-y-6 pt-8">
@@ -31,7 +31,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-white mb-1">البريد الإلكتروني</h3>
-                  <p className="text-muted-foreground">hello@hamah.sa</p>
+                  <p className="text-muted-foreground">hello@olon.sa</p>
                 </div>
               </div>
 

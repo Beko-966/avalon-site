@@ -27,8 +27,8 @@ export function ContactForm() {
     createMessage.mutate(data, {
       onSuccess: () => {
         toast({
-          title: "تم إرسال رسالتك بنجاح",
-          description: "شكراً لتواصلك معنا. سنقوم بالرد عليك قريباً.",
+          title: "وصلت رسالتك!",
+          description: "شكراً لك. راح نرد عليك بأسرع وقت.",
         });
         form.reset();
       },

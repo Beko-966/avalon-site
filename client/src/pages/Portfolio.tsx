@@ -27,7 +27,7 @@ export default function Portfolio() {
             animate={{ opacity: 1, y: 0 }}
             className="text-5xl md:text-6xl font-bold"
           >
-            معرض <span className="text-primary">الأعمال</span>
+            شوف <span className="text-primary">شغلنا</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -35,7 +35,7 @@ export default function Portfolio() {
             transition={{ delay: 0.1 }}
             className="text-muted-foreground text-xl max-w-2xl mx-auto"
           >
-            جولة في أحدث مشاريعنا التي نفخر بها
+            جولة في أقوى مشاريعنا اللي نفتخر فيها
           </motion.p>
         </div>
 

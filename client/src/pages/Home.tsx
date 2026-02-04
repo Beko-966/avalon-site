@@ -55,27 +55,27 @@ export default function Home() {
             className="max-w-4xl mx-auto space-y-8"
           >
             <motion.div variants={fadeInUp} className="inline-block px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm">
-              <span className="text-primary font-medium text-sm">وكالة إبداعية سعودية رائدة 🇸🇦</span>
+              <span className="text-primary font-medium text-sm">وكالة إبداعية سعودية</span>
             </motion.div>
 
             <motion.h1 variants={fadeInUp} className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tighter">
-              نصنع <span className="text-gradient-primary">المستقبل</span> <br />
-              بأفكار اليوم
+              نخلّي براندك <span className="text-gradient-primary">يصير</span> <br />
+              له صوت قوي
             </motion.h1>
 
             <motion.p variants={fadeInUp} className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              نحن في هامة نجمع بين الاستراتيجية والإبداع لنبني علامات تجارية تترك أثراً وتبقى في الذاكرة.
+              في أولون نجمع بين الاستراتيجية والإبداع عشان نبني لك علامة تجارية تخلي الناس يتذكرونك.
             </motion.p>
 
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
               <Link href="/contact">
                 <Button className="h-14 px-8 text-lg rounded-full bg-white text-black hover:bg-white/90 font-bold w-full sm:w-auto">
-                  ابدأ مشروعك معنا
+                  خلنا نشتغل سوا
                 </Button>
               </Link>
               <Link href="/portfolio">
                 <Button variant="outline" className="h-14 px-8 text-lg rounded-full border-white/20 hover:bg-white/10 font-bold w-full sm:w-auto">
-                  شاهد أعمالنا
+                  شوف شغلنا
                   <ArrowLeft className="mr-2 h-5 w-5" />
                 </Button>
               </Link>
@@ -122,8 +122,8 @@ export default function Home() {
                       <Play className="w-6 h-6 text-white ml-1 fill-white" />
                     </div>
                     <div>
-                      <p className="text-white font-bold text-lg">قصة هامة</p>
-                      <p className="text-white/60 text-sm">شاهد كيف نعمل</p>
+                      <p className="text-white font-bold text-lg">قصة أولون</p>
+                      <p className="text-white/60 text-sm">شوف كيف نشتغل</p>
                     </div>
                   </div>
                 </div>
@@ -133,13 +133,13 @@ export default function Home() {
             <div className="space-y-8">
               <h2 className="text-4xl md:text-5xl font-bold">
                 رؤية تتجاوز <br />
-                <span className="text-primary">التوقعات</span>
+                <span className="text-primary">توقعاتك</span>
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                تأسست "هامة" لتكون الشريك الاستراتيجي للعلامات التجارية الطموحة. نؤمن أن الإبداع ليس مجرد جماليات، بل هو أداة لحل المشكلات وتحقيق النمو.
+                أسسنا "أولون" عشان نكون شريكك الاستراتيجي اللي يفهمك. نحن نآمن إن الإبداع مو بس شكل حلو، هو أداة تحل مشاكل وتحقق نمو.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                فريقنا يجمع بين الخبرة المحلية والمعايير العالمية، لنقدم حلولاً تناسب السوق السعودي وتنافس عالمياً.
+                فريقنا يجمع بين خبرة محلية ومعايير عالمية، عشان نقدم لك حلول تناسب السوق السعودي وتنافس عالمياً.
               </p>
               
               <div className="grid grid-cols-2 gap-8 pt-4">
@@ -161,8 +161,8 @@ export default function Home() {
       <section id="services" className="py-24">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16 max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">خدماتنا</h2>
-            <p className="text-muted-foreground text-lg">نقدم حلولاً متكاملة تغطي كافة جوانب احتياجات علامتك التجارية</p>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">وش نقدم لك؟</h2>
+            <p className="text-muted-foreground text-lg">نقدم لك حلول متكاملة تغطي كل اللي تحتاجه لعلامتك التجارية</p>
           </div>
 
           {servicesLoading ? (
@@ -202,12 +202,12 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex justify-between items-end mb-16">
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">أحدث أعمالنا</h2>
-              <p className="text-muted-foreground text-lg">مختارات من مشاريعنا المميزة</p>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4">شوف شغلنا</h2>
+              <p className="text-muted-foreground text-lg">مختارات من أقوى مشاريعنا</p>
             </div>
             <Link href="/portfolio">
               <Button variant="link" className="text-primary text-lg hidden md:flex items-center gap-2 hover:no-underline hover:opacity-80">
-                عرض كل الأعمال
+                شوف كل الأعمال
                 <ArrowLeft className="w-5 h-5" />
               </Button>
             </Link>
@@ -239,7 +239,7 @@ export default function Home() {
           
           <div className="mt-8 text-center md:hidden">
             <Link href="/portfolio">
-              <Button className="w-full" variant="outline">عرض كل الأعمال</Button>
+              <Button className="w-full" variant="outline">شوف كل الأعمال</Button>
             </Link>
           </div>
         </div>
@@ -251,8 +251,8 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="max-w-4xl mx-auto glass-card rounded-3xl p-8 md:p-16 border border-white/10">
             <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">هل لديك مشروع؟</h2>
-              <p className="text-muted-foreground text-lg">دعنا نحول فكرتك إلى واقع ملموس. املأ النموذج وسنتواصل معك قريباً.</p>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">عندك فكرة مشروع؟</h2>
+              <p className="text-muted-foreground text-lg">خلنا نحول فكرتك لواقع. عبّي النموذج وراح نتواصل معك بأسرع وقت.</p>
             </div>
             
             <ContactForm />

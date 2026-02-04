@@ -53,23 +53,23 @@ async function seedDatabase() {
   if (existingServices.length === 0) {
     await storage.createService({
       title: "بناء الاستراتيجيات",
-      description: "نطور استراتيجيات تسويقية شاملة تعزز نمو أعمالك وتحقق أهدافك.",
-      icon: "TrendingUp"
+      description: "نطور لك استراتيجيات تسويقية قوية تخلي شغلك ينمو ويحقق أهدافك.",
+      icon: "strategy"
     });
     await storage.createService({
       title: "صناعة المحتوى",
-      description: "نبتكر محتوى إبداعياً وجذاباً يخاطب جمهورك ويعزز هوية علامتك التجارية.",
-      icon: "PenTool"
+      description: "نصنع لك محتوى إبداعي يوصل رسالتك لجمهورك ويقوي براندك.",
+      icon: "creative"
     });
     await storage.createService({
       title: "التسويق الرقمي",
-      description: "حلول تسويقية رقمية متكاملة لزيادة الوصول والتفاعل والمبيعات.",
-      icon: "Globe"
+      description: "حلول تسويقية رقمية متكاملة تزيد وصولك وتفاعلك ومبيعاتك.",
+      icon: "marketing"
     });
     await storage.createService({
       title: "الهوية البصرية",
-      description: "تصميم هويات بصرية مميزة تعكس قيم شركتك وتترك انطباعاً دائماً.",
-      icon: "Palette"
+      description: "نصمم لك هوية بصرية مميزة تعكس قيم شركتك وتخلي الناس يتذكرونك.",
+      icon: "digital"
     });
   }
 
@@ -78,7 +78,7 @@ async function seedDatabase() {
     await storage.createProject({
       title: "إطلاق هوية نيوم",
       client: "نيوم",
-      description: "حملة إطلاق الهوية البصرية الجديدة لمشروع نيوم المستقبلي.",
+      description: "اشتغلنا على حملة إطلاق الهوية البصرية الجديدة لمشروع نيوم المستقبلي.",
       category: "Branding",
       imageUrl: "https://images.unsplash.com/photo-1550537687-c91352701262?auto=format&fit=crop&q=80&w=2072",
       isFeatured: true
@@ -86,7 +86,7 @@ async function seedDatabase() {
     await storage.createProject({
       title: "حملة اليوم الوطني",
       client: "وزارة الثقافة",
-      description: "تغطية وحملة إعلامية شاملة لاحتفالات اليوم الوطني السعودي.",
+      description: "سوينا تغطية وحملة إعلامية كاملة لاحتفالات اليوم الوطني السعودي.",
       category: "Marketing",
       imageUrl: "https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?auto=format&fit=crop&q=80&w=2080",
       isFeatured: true
@@ -94,10 +94,10 @@ async function seedDatabase() {
     await storage.createProject({
       title: "تطبيق موسم الرياض",
       client: "هيئة الترفيه",
-      description: "تصميم وتطوير واجهة المستخدم لتطبيق موسم الرياض الرسمي.",
+      description: "صممنا وطورنا واجهة المستخدم لتطبيق موسم الرياض الرسمي.",
       category: "Digital",
       imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&q=80&w=1974",
-      isFeatured: false
+      isFeatured: true
     });
   }
 }

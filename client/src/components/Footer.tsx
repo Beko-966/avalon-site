@@ -7,13 +7,11 @@ export function Footer() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div className="space-y-4">
-            <Link href="/">
-              <a className="text-3xl font-bold tracking-tighter text-white">
-                <span className="text-primary">هامة</span>.
-              </a>
+            <Link href="/" className="text-3xl font-bold tracking-tighter text-white">
+              <span className="text-primary">أولون</span>
             </Link>
             <p className="text-muted-foreground leading-relaxed">
-              شريكك الإبداعي لتعظيم أثر علامتك التجارية. نقدم حلولاً مبتكرة تجمع بين الاستراتيجية والإبداع.
+              شريكك الإبداعي اللي يخلي براندك يصير له صوت قوي. نقدم لك حلول مبتكرة تجمع بين الاستراتيجية والإبداع.
             </p>
           </div>
 
@@ -32,7 +30,7 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-center gap-3 text-muted-foreground">
                 <Mail className="w-5 h-5 text-primary" />
-                <span>hello@hamah.sa</span>
+                <span>hello@olon.sa</span>
               </li>
               <li className="flex items-center gap-3 text-muted-foreground">
                 <Phone className="w-5 h-5 text-primary" />
@@ -62,7 +60,7 @@ export function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/5 text-center text-muted-foreground text-sm">
-          <p>&copy; {new Date().getFullYear()} وكالة هامة. جميع الحقوق محفوظة.</p>
+          <p>&copy; {new Date().getFullYear()} وكالة أولون. جميع الحقوق محفوظة.</p>
         </div>
       </div>
     </footer>
