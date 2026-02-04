@@ -50,14 +50,14 @@ export default function Home() {
           <motion.div variants={fadeInUp} className="flex items-center justify-center gap-8 text-muted-foreground mb-8">
             <span>منذ ٢٠٢٠</span>
             <span className="w-1 h-1 bg-primary rounded-full"></span>
-            <span>الإبداع + التقنية</span>
+            <span>الإنسان + الآلة</span>
           </motion.div>
 
           <motion.p 
             variants={fadeInUp} 
             className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
           >
-            نقدم جيل جديد من الحلول التسويقية والتواصلية. حل ذكي مبني على بيانات دقيقة، مغلّف بإبداع يخلق أثر.
+            نُقدّم جيل جديد من الحلول التسويقية والتواصلية. حلٌّ ذكي مبني على بيانات دقيقة، مغلّف بإبداع يخلق أثر.
           </motion.p>
         </motion.div>
 
@@ -90,7 +90,7 @@ export default function Home() {
             transition={{ delay: 0.1 }}
             className="text-muted-foreground text-center mb-16 text-lg"
           >
-            نقدم لك حلول متكاملة تخلي براندك يوصل للناس
+            حلول متكاملة تُسمع صوتك بوضوح
           </motion.p>
 
           {/* Service Categories */}
@@ -105,7 +105,7 @@ export default function Home() {
                   emoji="🪄" 
                   title="حملات إبداعية" 
                   titleEn="Creative Campaign"
-                  description="نصمم أفكار جريئة تبقى في الذاكرة، نروي قصتك بأسلوب أصيل وملهم."
+                  description="نصمم أفكارًا جريئة تبقى في الذاكرة، نروي قصتك بأسلوب أصيل وملهم."
                 />
                 <ServiceCard 
                   emoji="🤖" 
@@ -117,7 +117,7 @@ export default function Home() {
                   emoji="🐦‍🔥" 
                   title="تجارب إبداعيّة" 
                   titleEn="Creative Experiences"
-                  description="نحوّل علامتك إلى تجربة حيّة، نبتكر لحظات استثنائية تترك أثر عميق."
+                  description="نحوّل علامتك إلى تجربة حيّة، نبتكر لحظات استثنائية تترك أثرًا عميقًا."
                 />
               </div>
             </div>
@@ -135,16 +135,16 @@ export default function Home() {
                   description="نفهم جمهورك بعمق، نكشف الفرص الخفية ونقدّم رؤى قابلة للتطبيق."
                 />
                 <ServiceCard 
-                  emoji="📊" 
+                  emoji="✒️" 
                   title="استراتيجية التواصل" 
                   titleEn="Communication Strategy"
-                  description="نبني استراتيجيات متينة تُسمع صوتك بوضوح، نضع خطة تواصل شاملة."
+                  description="نبني استراتيجيات متينة تُسمع صوتك بوضوح، نضع خطة تواصل شاملة تحقق أهدافك."
                 />
                 <ServiceCard 
                   emoji="🎲" 
-                  title="حملات اختبارية" 
+                  title="حملات اختباريّة" 
                   titleEn="A/B Testing"
-                  description="نختبر، نتعلّم، نحسّن. نتخذ قرارات مبنية على بيانات حقيقية."
+                  description="نختبر، نتعلّم، نحسّن. نتخذ قرارات مبنية على بيانات حقيقية لا تخمينات."
                 />
               </div>
             </div>
@@ -166,6 +166,27 @@ export default function Home() {
                   title="إنتاج AI" 
                   titleEn="AI Video Production"
                   description="نكسر حدود الإنتاج التقليدي، نستخدم التقنيات المتقدمة لنصنع المستحيل."
+                />
+              </div>
+            </div>
+
+            {/* Performance Services */}
+            <div>
+              <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span className="text-primary">خدمات</span> الأداء
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <ServiceCard 
+                  emoji="🎟️" 
+                  title="التحويل والأداء" 
+                  titleEn="Conversion"
+                  description="نحقق نتائج قابلة للقياس، نحوّل كل ريال إلى عائد واضح ونمو مستدام."
+                />
+                <ServiceCard 
+                  emoji="🎯" 
+                  title="استراتيجية الأداء" 
+                  titleEn="Performance Strategy"
+                  description="نرسم خارطة طريقك الرقمية، نحلل البيانات ونحسّن الأداء بدقة علمية."
                 />
               </div>
             </div>
@@ -257,13 +278,13 @@ export default function Home() {
             className="space-y-6 text-lg text-muted-foreground leading-relaxed text-center"
           >
             <p>
-              تأسست "أولون" كوكالة إبداعية في عام ٢٠٢٠، نقدم خدمات متكاملة في بناء الاستراتيجيات التسويقية، وصناعة الحملات والإعلانات الإبداعية، وإنتاج المحتوى الإبداعي، والتسويق الرقمي.
+              تأسست "أولون" كوكالة إبداعية في عام ٢٠٢٠، نُقدّم خدمات متكاملة في بناء الاستراتيجيات التسويقية، وصناعة الحملات والإعلانات الإبداعية، وإنتاج المحتوى الإبداعي، والتسويق الرقمي.
             </p>
             <p>
-              رؤيتنا أن نكون شريك لتعظيم الصورة الذهنية لعملائنا من خلال حلول تواصلية وتسويقية تخلق رسائل مؤثرة وتلهم الأفعال وتحرك المشاعر لتحقيق مستهدفاتهم.
+              رؤيتنا أن نكون شريكًا لتعظيم الصورة الذهنية لعملائنا من خلال حلول تواصلية وتسويقية تخلق رسائل مؤثرة وتلهم الأفعال وتحرك المشاعر لتحقيق مستهدفاتهم.
             </p>
             <p>
-              نؤمن إن الإبداع مو بس شكل حلو، هو أداة تحل مشاكل وتحقق نمو. فريقنا يجمع بين خبرة محلية ومعايير عالمية، عشان نقدم لك حلول تناسب السوق السعودي وتنافس عالمياً.
+              في عام ٢٠٢٥، نعتزم في "أولون" إحداث نقلة نوعية في خدماتنا بتبني حلول الذكاء الاصطناعي على نطاق واسع. هذا التوجه سيعزز مكانتنا كوكالة رائدة في المنطقة، قادرة على تقديم حلول مبتكرة تستشرف المستقبل.
             </p>
           </motion.div>
 
@@ -290,25 +311,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 px-4 bg-primary/5">
-        <div className="container mx-auto max-w-3xl text-center">
+      {/* Clients Section */}
+      <section className="py-24 px-4 bg-card/30">
+        <div className="container mx-auto max-w-4xl text-center">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-bold mb-6"
           >
-            عندك مشروع؟
+            /عملاؤنا
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-xl text-muted-foreground mb-8"
+            className="text-xl text-muted-foreground mb-12"
           >
-            خلنا نحول فكرتك لواقع
+            أكثر من ٣٠ علامة من مختلف القطاعات حققنا معهم نجاحات وقصص ملهمة.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -317,9 +338,8 @@ export default function Home() {
             transition={{ delay: 0.2 }}
           >
             <Link href="/contact">
-              <Button className="h-14 px-10 text-lg rounded-full">
-                تواصل معنا
-                <ArrowUpLeft className="mr-2 h-5 w-5" />
+              <Button variant="outline" className="h-12 px-8 rounded-full border-border/50 hover:border-primary/50">
+                تواصل معنا ↖
               </Button>
             </Link>
           </motion.div>

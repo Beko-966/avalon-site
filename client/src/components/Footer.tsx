@@ -11,7 +11,7 @@ export function Footer() {
               أولـون
             </Link>
             <p className="text-muted-foreground leading-relaxed max-w-md">
-              وكالة إبداعية سعودية. نقدم جيل جديد من الحلول التسويقية والتواصلية. حل ذكي مبني على بيانات دقيقة، مغلّف بإبداع يخلق أثر.
+              وكالة إبداعية سعودية. نُقدّم جيل جديد من الحلول التسويقية والتواصلية. حلٌّ ذكي مبني على بيانات دقيقة، مغلّف بإبداع يخلق أثر.
             </p>
             <div className="flex gap-4 pt-4">
               <a href="#" className="w-10 h-10 rounded-full bg-card border border-border/50 flex items-center justify-center hover:border-primary/50 hover:text-primary transition-all">

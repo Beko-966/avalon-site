@@ -24,7 +24,7 @@ export default function Contact() {
             transition={{ delay: 0.1 }}
             className="text-xl text-muted-foreground max-w-2xl mx-auto"
           >
-            عندك فكرة مشروع؟ خلنا نسولف ونحول فكرتك لواقع
+            نحن هنا للإجابة على استفساراتك ومناقشة كيف يمكننا مساعدة علامتك التجارية على النمو.
           </motion.p>
         </div>
 
