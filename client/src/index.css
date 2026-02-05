@@ -63,7 +63,7 @@
   }
   
   .text-gradient-primary {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-400 to-primary;
   }
 
   .glass-card {
@@ -72,5 +72,31 @@
 
   .perspective-1000 {
     perspective: 1000px;
+  }
+
+  /* Arabic Logo Styling */
+  .arabic-logo {
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    text-shadow: 0 0 60px rgba(124, 58, 237, 0.5), 0 0 120px rgba(124, 58, 237, 0.3);
+  }
+
+  /* AI Grid Animation */
+  .ai-grid {
+    background-image: 
+      linear-gradient(rgba(124, 58, 237, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 58, 237, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grid-move 20s linear infinite;
+  }
+
+  @keyframes grid-move {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+  }
+
+  /* Glow effect for AI elements */
+  .ai-glow {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.3), 0 0 40px rgba(124, 58, 237, 0.1);
   }
 }

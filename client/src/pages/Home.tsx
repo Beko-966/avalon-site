@@ -1,10 +1,9 @@
 import { motion } from "framer-motion";
-import { ArrowUpLeft, ChevronDown } from "lucide-react";
+import { ArrowUpLeft, ChevronDown, Cpu, Sparkles, Target, Zap, Brain, BarChart3, Bot, Users } from "lucide-react";
 import { Link } from "wouter";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { useServices } from "@/hooks/use-services";
 import { useProjects } from "@/hooks/use-projects";
 
 const fadeInUp = {
@@ -21,44 +20,108 @@ const staggerContainer = {
 };
 
 export default function Home() {
-  const { data: services, isLoading: servicesLoading } = useServices();
   const { data: projects, isLoading: projectsLoading } = useProjects();
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
+    <div className="min-h-screen bg-background overflow-hidden" dir="rtl">
       <Navbar />
 
-      {/* Hero Section - Hamah Style */}
+      {/* Hero Section - AI-Focused Design */}
       <section className="min-h-screen flex flex-col items-center justify-center relative px-4">
+        {/* AI Grid Background */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(124,58,237,0.15),transparent_70%)]" />
+          <div className="absolute inset-0 opacity-20" style={{
+            backgroundImage: `linear-gradient(rgba(124,58,237,0.1) 1px, transparent 1px),
+                             linear-gradient(90deg, rgba(124,58,237,0.1) 1px, transparent 1px)`,
+            backgroundSize: '60px 60px'
+          }} />
+          {/* Floating AI particles */}
+          <motion.div
+            animate={{ y: [-20, 20, -20], opacity: [0.3, 0.6, 0.3] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-1/4 right-1/4 w-2 h-2 bg-primary rounded-full blur-sm"
+          />
+          <motion.div
+            animate={{ y: [20, -20, 20], opacity: [0.2, 0.5, 0.2] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-1/3 left-1/4 w-3 h-3 bg-purple-400 rounded-full blur-sm"
+          />
+          <motion.div
+            animate={{ y: [-15, 15, -15], opacity: [0.4, 0.7, 0.4] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute bottom-1/3 right-1/3 w-2 h-2 bg-blue-400 rounded-full blur-sm"
+          />
+        </div>
+
         <motion.div
           initial="hidden"
           animate="visible"
           variants={staggerContainer}
-          className="text-center max-w-4xl mx-auto"
+          className="text-center max-w-5xl mx-auto relative z-10"
         >
-          <motion.p variants={fadeInUp} className="text-muted-foreground text-lg mb-4">
-            وكالــة إبداعيّـــة
-          </motion.p>
-          
-          <motion.h1 
-            variants={fadeInUp} 
-            className="text-6xl md:text-8xl lg:text-9xl font-bold mb-8 tracking-tight"
+          {/* AI Badge */}
+          <motion.div 
+            variants={fadeInUp}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 mb-8"
           >
-            أولـــون
-          </motion.h1>
+            <Bot className="w-4 h-4 text-primary" />
+            <span className="text-sm text-primary">وكالة تسويق بالذكاء الاصطناعي</span>
+          </motion.div>
 
-          <motion.div variants={fadeInUp} className="flex items-center justify-center gap-8 text-muted-foreground mb-8">
-            <span>منذ ٢٠٢٠</span>
-            <span className="w-1 h-1 bg-primary rounded-full"></span>
-            <span>الإنسان + الآلة</span>
+          {/* Logo Name - Arabic Calligraphy Style */}
+          <motion.div variants={fadeInUp} className="mb-6">
+            <h1 className="text-7xl md:text-[10rem] lg:text-[12rem] font-bold tracking-tighter leading-none arabic-logo">
+              <span className="text-gradient-primary">أولـــون</span>
+            </h1>
+          </motion.div>
+
+          {/* AI Formula */}
+          <motion.div 
+            variants={fadeInUp} 
+            className="flex flex-wrap items-center justify-center gap-4 md:gap-8 mb-10"
+          >
+            <div className="flex items-center gap-3 px-6 py-3 rounded-2xl bg-card/50 border border-border/50">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center">
+                <Brain className="w-6 h-6 text-white" />
+              </div>
+              <div className="text-right">
+                <span className="text-3xl font-bold text-primary">٩٠٪</span>
+                <p className="text-sm text-muted-foreground">ذكاء اصطناعي</p>
+              </div>
+            </div>
+            <span className="text-3xl text-muted-foreground">+</span>
+            <div className="flex items-center gap-3 px-6 py-3 rounded-2xl bg-card/50 border border-border/50">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                <Users className="w-6 h-6 text-white" />
+              </div>
+              <div className="text-right">
+                <span className="text-3xl font-bold text-emerald-400">١٠٪</span>
+                <p className="text-sm text-muted-foreground">خبراء مختصين</p>
+              </div>
+            </div>
           </motion.div>
 
           <motion.p 
             variants={fadeInUp} 
-            className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+            className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-8"
           >
-            نُقدّم جيل جديد من الحلول التسويقية والتواصلية. حلٌّ ذكي مبني على بيانات دقيقة، مغلّف بإبداع يخلق أثر.
+            أول وكالة تسويق إلكتروني سعودية تعمل بالذكاء الاصطناعي. نجمع بين قوة التقنية وخبرة المختصين لنصنع حملات استثنائية بنتائج مذهلة.
           </motion.p>
+
+          <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center gap-4">
+            <Link href="/contact">
+              <Button className="h-14 px-10 text-lg rounded-full bg-gradient-to-r from-primary to-purple-500 hover:opacity-90">
+                ابدأ مشروعك
+                <Zap className="mr-2 h-5 w-5" />
+              </Button>
+            </Link>
+            <a href="#how-it-works">
+              <Button variant="outline" className="h-14 px-10 text-lg rounded-full border-border/50">
+                كيف نعمل؟
+              </Button>
+            </a>
+          </motion.div>
         </motion.div>
 
         {/* Scroll Indicator */}
@@ -72,130 +135,172 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* Services Section */}
-      <section id="services" className="py-24 px-4">
-        <div className="container mx-auto max-w-6xl">
-          <motion.h2 
+      {/* How We Work Section - AI + Human */}
+      <section id="how-it-works" className="py-24 px-4 bg-card/30 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.1),transparent_50%)]" />
+        
+        <div className="container mx-auto max-w-6xl relative z-10">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mb-4 text-center"
+            className="text-center mb-16"
           >
-            خدمـاتنــــا
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-muted-foreground text-center mb-16 text-lg"
-          >
-            حلول متكاملة تُسمع صوتك بوضوح
-          </motion.p>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">/كيف نعمل</h2>
+            <p className="text-xl text-muted-foreground">معادلة النجاح: ذكاء اصطناعي متقدم + خبرة بشرية محترفة</p>
+          </motion.div>
 
-          {/* Service Categories */}
-          <div className="space-y-16">
-            {/* Creative Services */}
-            <div>
-              <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
-                <span className="text-primary">خدمات</span> إبداعية
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <ServiceCard 
-                  emoji="🪄" 
-                  title="حملات إبداعية" 
-                  titleEn="Creative Campaign"
-                  description="نصمم أفكارًا جريئة تبقى في الذاكرة، نروي قصتك بأسلوب أصيل وملهم."
-                />
-                <ServiceCard 
-                  emoji="🤖" 
-                  title="تجارب بالذكاء الاصطناعي" 
-                  titleEn="AI-Driven Concept"
-                  description="نستشرف المستقبل اليوم، نوظّف الذكاء الاصطناعي لخلق تجارب تفاعلية متقدمة."
-                />
-                <ServiceCard 
-                  emoji="🐦‍🔥" 
-                  title="تجارب إبداعيّة" 
-                  titleEn="Creative Experiences"
-                  description="نحوّل علامتك إلى تجربة حيّة، نبتكر لحظات استثنائية تترك أثرًا عميقًا."
-                />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="relative group"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent rounded-3xl blur-xl group-hover:blur-2xl transition-all" />
+              <div className="relative bg-card border border-border/50 rounded-3xl p-8 h-full">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center mb-6">
+                  <Cpu className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4">١. التحليل الذكي</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  نظام الذكاء الاصطناعي يحلل السوق والمنافسين وجمهورك المستهدف في دقائق بدل أسابيع. بيانات دقيقة ورؤى عميقة تضمن قرارات صحيحة.
+                </p>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Strategy Services */}
-            <div>
-              <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
-                <span className="text-primary">خدمات</span> استراتيجية
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <ServiceCard 
-                  emoji="✒️" 
-                  title="أبحاث السوق" 
-                  titleEn="Market Research"
-                  description="نفهم جمهورك بعمق، نكشف الفرص الخفية ونقدّم رؤى قابلة للتطبيق."
-                />
-                <ServiceCard 
-                  emoji="✒️" 
-                  title="استراتيجية التواصل" 
-                  titleEn="Communication Strategy"
-                  description="نبني استراتيجيات متينة تُسمع صوتك بوضوح، نضع خطة تواصل شاملة تحقق أهدافك."
-                />
-                <ServiceCard 
-                  emoji="🎲" 
-                  title="حملات اختباريّة" 
-                  titleEn="A/B Testing"
-                  description="نختبر، نتعلّم، نحسّن. نتخذ قرارات مبنية على بيانات حقيقية لا تخمينات."
-                />
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="relative group"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-transparent rounded-3xl blur-xl group-hover:blur-2xl transition-all" />
+              <div className="relative bg-card border border-border/50 rounded-3xl p-8 h-full">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-6">
+                  <Sparkles className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4">٢. الإبداع المدعوم</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  نوظّف أدوات AI المتقدمة لإنتاج محتوى إبداعي عالي الجودة: تصاميم، فيديوهات، ونصوص إعلانية. خبراؤنا يضيفون اللمسة البشرية والهوية السعودية.
+                </p>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Production Services */}
-            <div>
-              <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
-                <span className="text-primary">خدمات</span> الإنتاج
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <ServiceCard 
-                  emoji="🎬" 
-                  title="الإنتاج السينمائي" 
-                  titleEn="Cinematic Production"
-                  description="نُحوّل الرؤى إلى واقع بصري ساحر، نصنع محتوى يأسر العيون والقلوب."
-                />
-                <ServiceCard 
-                  emoji="📽️" 
-                  title="إنتاج AI" 
-                  titleEn="AI Video Production"
-                  description="نكسر حدود الإنتاج التقليدي، نستخدم التقنيات المتقدمة لنصنع المستحيل."
-                />
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="relative group"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-transparent rounded-3xl blur-xl group-hover:blur-2xl transition-all" />
+              <div className="relative bg-card border border-border/50 rounded-3xl p-8 h-full">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center mb-6">
+                  <Target className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4">٣. التنفيذ والتحسين</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  نطلق حملاتك ونراقب أداءها بالوقت الفعلي. AI يحسّن تلقائياً والخبراء يتدخلون للقرارات الاستراتيجية. نتائج أفضل بتكلفة أقل.
+                </p>
               </div>
-            </div>
-
-            {/* Performance Services */}
-            <div>
-              <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
-                <span className="text-primary">خدمات</span> الأداء
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <ServiceCard 
-                  emoji="🎟️" 
-                  title="التحويل والأداء" 
-                  titleEn="Conversion"
-                  description="نحقق نتائج قابلة للقياس، نحوّل كل ريال إلى عائد واضح ونمو مستدام."
-                />
-                <ServiceCard 
-                  emoji="🎯" 
-                  title="استراتيجية الأداء" 
-                  titleEn="Performance Strategy"
-                  description="نرسم خارطة طريقك الرقمية، نحلل البيانات ونحسّن الأداء بدقة علمية."
-                />
-              </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
+      {/* Services Section */}
+      <section id="services" className="py-24 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">/خدماتنا</h2>
+            <p className="text-xl text-muted-foreground">حلول تسويقية ذكية تعمل على مدار الساعة</p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <ServiceCard 
+              icon={<Brain className="w-6 h-6" />}
+              title="إدارة الحملات بالـ AI" 
+              titleEn="AI Campaign Management"
+              description="نظام ذكي يدير حملاتك الإعلانية ٢٤/٧، يحسّن الميزانية ويستهدف الجمهور المثالي تلقائياً."
+              gradient="from-primary to-purple-500"
+            />
+            <ServiceCard 
+              icon={<Sparkles className="w-6 h-6" />}
+              title="المحتوى الإبداعي" 
+              titleEn="AI Content Creation"
+              description="إنتاج محتوى إبداعي بسرعة فائقة: صور، فيديوهات، نصوص إعلانية مخصصة لجمهورك السعودي."
+              gradient="from-blue-500 to-cyan-500"
+            />
+            <ServiceCard 
+              icon={<BarChart3 className="w-6 h-6" />}
+              title="تحليل البيانات" 
+              titleEn="Smart Analytics"
+              description="تقارير ذكية ورؤى عميقة عن أداء حملاتك. نفهم الأرقام ونحولها لقرارات تزيد أرباحك."
+              gradient="from-emerald-500 to-teal-500"
+            />
+            <ServiceCard 
+              icon={<Target className="w-6 h-6" />}
+              title="الاستهداف الدقيق" 
+              titleEn="Precision Targeting"
+              description="نوصل إعلانك للشخص الصح في الوقت الصح. AI يحلل السلوك ويستهدف بدقة عالية."
+              gradient="from-orange-500 to-amber-500"
+            />
+            <ServiceCard 
+              icon={<Zap className="w-6 h-6" />}
+              title="التحسين التلقائي" 
+              titleEn="Auto Optimization"
+              description="حملاتك تتحسن كل يوم تلقائياً. النظام يتعلم ويطور بدون ما تحتاج تتدخل."
+              gradient="from-pink-500 to-rose-500"
+            />
+            <ServiceCard 
+              icon={<Bot className="w-6 h-6" />}
+              title="روبوتات الدردشة" 
+              titleEn="AI Chatbots"
+              description="روبوتات محادثة ذكية ترد على عملائك بالعربي ٢٤/٧ وتحولهم لمبيعات حقيقية."
+              gradient="from-violet-500 to-purple-500"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-24 px-4 bg-card/30">
+        <div className="container mx-auto max-w-5xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
+          >
+            <div className="space-y-2">
+              <h3 className="text-4xl md:text-5xl font-bold text-gradient-primary">+٥٠</h3>
+              <p className="text-muted-foreground">مشروع منفذ بـ AI</p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="text-4xl md:text-5xl font-bold text-gradient-primary">٣×</h3>
+              <p className="text-muted-foreground">سرعة التنفيذ</p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="text-4xl md:text-5xl font-bold text-gradient-primary">-٤٠٪</h3>
+              <p className="text-muted-foreground">توفير بالتكلفة</p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="text-4xl md:text-5xl font-bold text-gradient-primary">٢٤/٧</h3>
+              <p className="text-muted-foreground">مراقبة وتحسين</p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Works Section */}
-      <section id="works" className="py-24 px-4 bg-card/30">
+      <section id="works" className="py-24 px-4">
         <div className="container mx-auto max-w-6xl">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
@@ -203,14 +308,14 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-bold mb-16 text-center"
           >
-            أعمـــــال مختَــــارة
+            /أعمالنا
           </motion.h2>
 
           <div className="space-y-8">
             {projectsLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="h-80 rounded-2xl bg-card animate-pulse" />
+                {[1, 2, 3].map(i => (
+                  <div key={i} className="h-80 rounded-3xl bg-card animate-pulse" />
                 ))}
               </div>
             ) : (
@@ -221,10 +326,14 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="group relative bg-card rounded-2xl overflow-hidden border border-border/50 hover:border-primary/30 transition-all duration-500"
+                  className="group relative bg-card rounded-3xl overflow-hidden border border-border/50 hover:border-primary/30 transition-all duration-500"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-2">
                     <div className="p-8 lg:p-12 flex flex-col justify-center">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm mb-4 w-fit">
+                        <Bot className="w-3 h-3" />
+                        AI-Powered
+                      </div>
                       <h3 className="text-2xl md:text-3xl font-bold mb-4">{project.title}</h3>
                       <p className="text-muted-foreground leading-relaxed mb-6">{project.description}</p>
                       {project.client && (
@@ -259,7 +368,7 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-24 px-4">
+      <section id="about" className="py-24 px-4 bg-card/30">
         <div className="container mx-auto max-w-4xl">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
@@ -267,7 +376,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-bold mb-8 text-center"
           >
-            /قصتنـا
+            /عن أولون
           </motion.h2>
 
           <motion.div
@@ -278,58 +387,58 @@ export default function Home() {
             className="space-y-6 text-lg text-muted-foreground leading-relaxed text-center"
           >
             <p>
-              تأسست "أولون" كوكالة إبداعية في عام ٢٠٢٠، نُقدّم خدمات متكاملة في بناء الاستراتيجيات التسويقية، وصناعة الحملات والإعلانات الإبداعية، وإنتاج المحتوى الإبداعي، والتسويق الرقمي.
+              <span className="text-foreground font-bold">أولون</span> هي أول وكالة تسويق إلكتروني سعودية تعتمد على الذكاء الاصطناعي بنسبة ٩٠٪ من عملياتها.
             </p>
             <p>
-              رؤيتنا أن نكون شريكًا لتعظيم الصورة الذهنية لعملائنا من خلال حلول تواصلية وتسويقية تخلق رسائل مؤثرة وتلهم الأفعال وتحرك المشاعر لتحقيق مستهدفاتهم.
+              نؤمن أن الذكاء الاصطناعي لا يحل محل الإنسان، بل يضاعف قدراته. لذلك نجمع بين قوة التقنية المتقدمة وخبرة فريقنا المختص في السوق السعودي.
             </p>
             <p>
-              في عام ٢٠٢٥، نعتزم في "أولون" إحداث نقلة نوعية في خدماتنا بتبني حلول الذكاء الاصطناعي على نطاق واسع. هذا التوجه سيعزز مكانتنا كوكالة رائدة في المنطقة، قادرة على تقديم حلول مبتكرة تستشرف المستقبل.
+              النتيجة؟ حملات تسويقية أسرع، أدق، وأقل تكلفة — بجودة لا تقل عن أفضل الوكالات العالمية.
             </p>
           </motion.div>
 
+          {/* Saudi Identity */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="grid grid-cols-3 gap-8 mt-16 text-center"
+            className="mt-12 flex flex-wrap items-center justify-center gap-4"
           >
-            <div>
-              <h3 className="text-4xl md:text-5xl font-bold text-primary mb-2">+٥٠</h3>
-              <p className="text-muted-foreground">مشروع مكتمل</p>
+            <div className="px-4 py-2 rounded-full bg-card border border-border/50 text-sm">
+              🇸🇦 صنع في السعودية
             </div>
-            <div>
-              <h3 className="text-4xl md:text-5xl font-bold text-primary mb-2">+٣٠</h3>
-              <p className="text-muted-foreground">عميل سعيد</p>
+            <div className="px-4 py-2 rounded-full bg-card border border-border/50 text-sm">
+              🤖 مدعوم بالذكاء الاصطناعي
             </div>
-            <div>
-              <h3 className="text-4xl md:text-5xl font-bold text-primary mb-2">١٠٠٪</h3>
-              <p className="text-muted-foreground">رضا العملاء</p>
+            <div className="px-4 py-2 rounded-full bg-card border border-border/50 text-sm">
+              ⚡ سرعة × جودة
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Clients Section */}
-      <section className="py-24 px-4 bg-card/30">
-        <div className="container mx-auto max-w-4xl text-center">
+      {/* CTA Section */}
+      <section className="py-24 px-4 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-purple-500/20" />
+        
+        <div className="container mx-auto max-w-3xl text-center relative z-10">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-bold mb-6"
           >
-            /عملاؤنا
+            جاهز تبدأ مع AI؟
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-xl text-muted-foreground mb-12"
+            className="text-xl text-muted-foreground mb-8"
           >
-            أكثر من ٣٠ علامة من مختلف القطاعات حققنا معهم نجاحات وقصص ملهمة.
+            خلنا نحول تسويقك لمستوى جديد كلياً
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -338,8 +447,9 @@ export default function Home() {
             transition={{ delay: 0.2 }}
           >
             <Link href="/contact">
-              <Button variant="outline" className="h-12 px-8 rounded-full border-border/50 hover:border-primary/50">
-                تواصل معنا ↖
+              <Button className="h-14 px-10 text-lg rounded-full bg-gradient-to-r from-primary to-purple-500 hover:opacity-90">
+                احجز استشارة مجانية
+                <Zap className="mr-2 h-5 w-5" />
               </Button>
             </Link>
           </motion.div>
@@ -351,23 +461,29 @@ export default function Home() {
   );
 }
 
-function ServiceCard({ emoji, title, titleEn, description }: { 
-  emoji: string; 
+function ServiceCard({ icon, title, titleEn, description, gradient }: { 
+  icon: React.ReactNode;
   title: string; 
   titleEn: string;
   description: string;
+  gradient: string;
 }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="group bg-card/50 border border-border/50 rounded-2xl p-6 hover:border-primary/30 hover:bg-card transition-all duration-300"
+      className="group relative"
     >
-      <div className="text-4xl mb-4">{emoji}</div>
-      <h4 className="text-xl font-bold mb-1">{title}</h4>
-      <p className="text-sm text-primary mb-3">{titleEn}</p>
-      <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
+      <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-0 group-hover:opacity-10 rounded-3xl blur-xl transition-all duration-500`} />
+      <div className="relative bg-card border border-border/50 rounded-3xl p-6 h-full hover:border-primary/30 transition-all duration-300">
+        <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center mb-4 text-white`}>
+          {icon}
+        </div>
+        <h4 className="text-xl font-bold mb-1">{title}</h4>
+        <p className="text-sm text-primary mb-3">{titleEn}</p>
+        <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
+      </div>
     </motion.div>
   );
 }

@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Twitter, Instagram, Linkedin } from "lucide-react";
+import { Twitter, Instagram, Linkedin, Bot } from "lucide-react";
 
 export function Footer() {
   return (
@@ -7,11 +7,12 @@ export function Footer() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="md:col-span-2 space-y-4">
-            <Link href="/" className="text-3xl font-bold tracking-tight">
-              أولـون
+            <Link href="/" className="flex items-center gap-2 text-3xl font-bold tracking-tight">
+              <Bot className="w-8 h-8 text-primary" />
+              <span className="text-gradient-primary">أولـون</span>
             </Link>
             <p className="text-muted-foreground leading-relaxed max-w-md">
-              وكالة إبداعية سعودية. نُقدّم جيل جديد من الحلول التسويقية والتواصلية. حلٌّ ذكي مبني على بيانات دقيقة، مغلّف بإبداع يخلق أثر.
+              أول وكالة تسويق إلكتروني سعودية تعمل بالذكاء الاصطناعي. ٩٠٪ تقنية + ١٠٪ خبرة بشرية = نتائج استثنائية.
             </p>
             <div className="flex gap-4 pt-4">
               <a href="#" className="w-10 h-10 rounded-full bg-card border border-border/50 flex items-center justify-center hover:border-primary/50 hover:text-primary transition-all">

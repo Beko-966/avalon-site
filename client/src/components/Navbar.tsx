@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Bot } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "./ui/button";
@@ -31,8 +31,9 @@ export function Navbar() {
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold tracking-tight">
-          أولـون
+        <Link href="/" className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+          <Bot className="w-6 h-6 text-primary" />
+          <span className="text-gradient-primary">أولـون</span>
         </Link>
 
         {/* Desktop Menu */}
