@@ -111,13 +111,13 @@ export default function Home() {
 
           <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/contact">
-              <Button className="h-14 px-10 text-lg rounded-full bg-gradient-to-r from-primary to-purple-500 hover:opacity-90">
+              <Button className="h-14 px-10 text-lg rounded-full bg-gradient-to-r from-primary to-purple-500" data-testid="button-start-project">
                 ابدأ مشروعك
-                <Zap className="mr-2 h-5 w-5" />
+                <Zap className="mr-2 h-5 w-5" aria-hidden="true" />
               </Button>
             </Link>
             <a href="#how-it-works">
-              <Button variant="outline" className="h-14 px-10 text-lg rounded-full border-border/50">
+              <Button variant="outline" className="h-14 px-10 text-lg rounded-full" data-testid="button-how-we-work">
                 كيف نعمل؟
               </Button>
             </a>
@@ -230,6 +230,7 @@ export default function Home() {
               titleEn="AI Campaign Management"
               description="نظام ذكي يدير حملاتك الإعلانية ٢٤/٧، يحسّن الميزانية ويستهدف الجمهور المثالي تلقائياً."
               gradient="from-primary to-purple-500"
+              testId="card-service-campaigns"
             />
             <ServiceCard 
               icon={<Sparkles className="w-6 h-6" />}
@@ -237,6 +238,7 @@ export default function Home() {
               titleEn="AI Content Creation"
               description="إنتاج محتوى إبداعي بسرعة فائقة: صور، فيديوهات، نصوص إعلانية مخصصة لجمهورك السعودي."
               gradient="from-blue-500 to-cyan-500"
+              testId="card-service-content"
             />
             <ServiceCard 
               icon={<BarChart3 className="w-6 h-6" />}
@@ -244,6 +246,7 @@ export default function Home() {
               titleEn="Smart Analytics"
               description="تقارير ذكية ورؤى عميقة عن أداء حملاتك. نفهم الأرقام ونحولها لقرارات تزيد أرباحك."
               gradient="from-emerald-500 to-teal-500"
+              testId="card-service-analytics"
             />
             <ServiceCard 
               icon={<Target className="w-6 h-6" />}
@@ -251,6 +254,7 @@ export default function Home() {
               titleEn="Precision Targeting"
               description="نوصل إعلانك للشخص الصح في الوقت الصح. AI يحلل السلوك ويستهدف بدقة عالية."
               gradient="from-orange-500 to-amber-500"
+              testId="card-service-targeting"
             />
             <ServiceCard 
               icon={<Zap className="w-6 h-6" />}
@@ -258,6 +262,7 @@ export default function Home() {
               titleEn="Auto Optimization"
               description="حملاتك تتحسن كل يوم تلقائياً. النظام يتعلم ويطور بدون ما تحتاج تتدخل."
               gradient="from-pink-500 to-rose-500"
+              testId="card-service-optimization"
             />
             <ServiceCard 
               icon={<Bot className="w-6 h-6" />}
@@ -265,6 +270,7 @@ export default function Home() {
               titleEn="AI Chatbots"
               description="روبوتات محادثة ذكية ترد على عملائك بالعربي ٢٤/٧ وتحولهم لمبيعات حقيقية."
               gradient="from-violet-500 to-purple-500"
+              testId="card-service-chatbots"
             />
           </div>
         </div>
@@ -279,19 +285,19 @@ export default function Home() {
             viewport={{ once: true }}
             className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
           >
-            <div className="space-y-2">
+            <div className="space-y-2" data-testid="stat-projects">
               <h3 className="text-4xl md:text-5xl font-bold text-gradient-primary">+٥٠</h3>
               <p className="text-muted-foreground">مشروع منفذ بـ AI</p>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2" data-testid="stat-speed">
               <h3 className="text-4xl md:text-5xl font-bold text-gradient-primary">٣×</h3>
               <p className="text-muted-foreground">سرعة التنفيذ</p>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2" data-testid="stat-savings">
               <h3 className="text-4xl md:text-5xl font-bold text-gradient-primary">-٤٠٪</h3>
               <p className="text-muted-foreground">توفير بالتكلفة</p>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2" data-testid="stat-monitoring">
               <h3 className="text-4xl md:text-5xl font-bold text-gradient-primary">٢٤/٧</h3>
               <p className="text-muted-foreground">مراقبة وتحسين</p>
             </div>
@@ -358,9 +364,9 @@ export default function Home() {
 
           <div className="text-center mt-12">
             <Link href="/portfolio">
-              <Button variant="outline" className="rounded-full px-8 h-12 text-lg border-border/50 hover:border-primary/50">
+              <Button variant="outline" className="rounded-full px-8 h-12 text-lg" data-testid="button-view-portfolio">
                 شوف كل الأعمال
-                <ArrowUpLeft className="mr-2 h-5 w-5" />
+                <ArrowUpLeft className="mr-2 h-5 w-5" aria-hidden="true" />
               </Button>
             </Link>
           </div>
@@ -405,14 +411,17 @@ export default function Home() {
             transition={{ delay: 0.3 }}
             className="mt-12 flex flex-wrap items-center justify-center gap-4"
           >
-            <div className="px-4 py-2 rounded-full bg-card border border-border/50 text-sm">
-              🇸🇦 صنع في السعودية
+            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border/50 text-sm" data-testid="badge-saudi">
+              <span className="w-4 h-3 bg-gradient-to-b from-green-600 to-green-700 rounded-sm" aria-hidden="true"></span>
+              صنع في السعودية
             </div>
-            <div className="px-4 py-2 rounded-full bg-card border border-border/50 text-sm">
-              🤖 مدعوم بالذكاء الاصطناعي
+            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border/50 text-sm" data-testid="badge-ai">
+              <Bot className="w-4 h-4 text-primary" aria-hidden="true" />
+              مدعوم بالذكاء الاصطناعي
             </div>
-            <div className="px-4 py-2 rounded-full bg-card border border-border/50 text-sm">
-              ⚡ سرعة × جودة
+            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border/50 text-sm" data-testid="badge-speed">
+              <Zap className="w-4 h-4 text-amber-400" aria-hidden="true" />
+              سرعة × جودة
             </div>
           </motion.div>
         </div>
@@ -447,9 +456,9 @@ export default function Home() {
             transition={{ delay: 0.2 }}
           >
             <Link href="/contact">
-              <Button className="h-14 px-10 text-lg rounded-full bg-gradient-to-r from-primary to-purple-500 hover:opacity-90">
+              <Button className="h-14 px-10 text-lg rounded-full bg-gradient-to-r from-primary to-purple-500" data-testid="button-book-consultation">
                 احجز استشارة مجانية
-                <Zap className="mr-2 h-5 w-5" />
+                <Zap className="mr-2 h-5 w-5" aria-hidden="true" />
               </Button>
             </Link>
           </motion.div>
@@ -461,12 +470,13 @@ export default function Home() {
   );
 }
 
-function ServiceCard({ icon, title, titleEn, description, gradient }: { 
+function ServiceCard({ icon, title, titleEn, description, gradient, testId }: { 
   icon: React.ReactNode;
   title: string; 
   titleEn: string;
   description: string;
   gradient: string;
+  testId?: string;
 }) {
   return (
     <motion.div
@@ -474,10 +484,11 @@ function ServiceCard({ icon, title, titleEn, description, gradient }: {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       className="group relative"
+      data-testid={testId}
     >
-      <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-0 group-hover:opacity-10 rounded-3xl blur-xl transition-all duration-500`} />
+      <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-0 group-hover:opacity-10 rounded-3xl blur-xl transition-all duration-500`} aria-hidden="true" />
       <div className="relative bg-card border border-border/50 rounded-3xl p-6 h-full hover:border-primary/30 transition-all duration-300">
-        <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center mb-4 text-white`}>
+        <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center mb-4 text-white`} aria-hidden="true">
           {icon}
         </div>
         <h4 className="text-xl font-bold mb-1">{title}</h4>

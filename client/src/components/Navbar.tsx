@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, Bot } from "lucide-react";
+import { Menu, X, Bot, ArrowUpLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "./ui/button";
@@ -30,18 +30,19 @@ export function Navbar() {
         scrolled ? "bg-background/90 backdrop-blur-md border-b border-border/50 py-4" : "bg-transparent py-6"
       }`}
     >
-      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-          <Bot className="w-6 h-6 text-primary" />
+      <div className="container mx-auto px-4 md:px-6 flex flex-wrap items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-2 text-2xl font-bold tracking-tight" data-testid="link-logo">
+          <Bot className="w-6 h-6 text-primary" aria-hidden="true" />
           <span className="text-gradient-primary">أولـون</span>
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex flex-wrap items-center gap-8">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
+              data-testid={`link-nav-${link.label}`}
               className={`text-sm font-medium transition-colors hover:text-primary ${
                 location === link.href ? "text-primary" : "text-muted-foreground"
               }`}
@@ -52,8 +53,10 @@ export function Navbar() {
           <a 
             href="#" 
             className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
+            data-testid="link-profile"
           >
-            الملف التعريفي ↖
+            الملف التعريفي
+            <ArrowUpLeft className="w-3 h-3" aria-hidden="true" />
           </a>
         </div>
 
