@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpLeft, ChevronDown, Cpu, Sparkles, Target, Zap, Brain, BarChart3, Bot, Users } from "lucide-react";
+import { ArrowUpLeft, ChevronDown, Cpu, Sparkles, Target, Zap, Brain, BarChart3, Bot, Users, Palette } from "lucide-react";
 import { Link } from "wouter";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -260,6 +260,14 @@ export default function Home() {
               description="حملاتك تتحسن كل يوم تلقائياً. النظام يتعلم ويطور بدون ما تحتاج تتدخل."
               gradient="from-pink-500 to-rose-500"
               testId="card-service-optimization"
+            />
+            <ServiceCard 
+              icon={<Palette className="w-6 h-6" />}
+              title="تصميم هوية بصرية" 
+              titleEn="Visual Identity Design"
+              description="نصمم هوية بصرية متكاملة تعكس شخصية علامتك التجارية بأسلوب عصري يجذب جمهورك المستهدف."
+              gradient="from-violet-500 to-purple-500"
+              testId="card-service-branding"
             />
           </div>
         </div>
