@@ -334,19 +334,7 @@ export default function Home() {
             className="mt-12 flex flex-wrap items-center justify-center gap-4"
           >
             <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border/50 text-sm" data-testid="badge-saudi">
-              <span className="relative w-7 h-5 rounded-sm inline-flex items-center justify-center overflow-hidden shadow-sm" aria-hidden="true">
-                <svg viewBox="0 0 900 600" className="w-full h-full">
-                  <rect width="900" height="600" fill="#006C35"/>
-                  <g transform="translate(450,220)" fill="white">
-                    <text textAnchor="middle" fontSize="120" fontFamily="'Traditional Arabic','Arial'" fontWeight="bold" dy="0.35em">لا إله إلا الله محمد رسول الله</text>
-                  </g>
-                  <g transform="translate(280,380)" fill="white">
-                    <rect x="0" y="-4" width="340" height="8" rx="2"/>
-                    <rect x="-10" y="-12" width="30" height="24" rx="4"/>
-                    <polygon points="340,-15 380,-4 340,7"/>
-                  </g>
-                </svg>
-              </span>
+              <span aria-hidden="true">🇸🇦</span>
               صنع في السعودية
             </div>
             <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border/50 text-sm" data-testid="badge-ai">
