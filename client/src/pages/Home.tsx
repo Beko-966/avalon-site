@@ -360,7 +360,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-bold mb-6"
           >
-            جاهز تبدأ مع AI؟
+            جاهز تبدأ مع أولون؟
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
