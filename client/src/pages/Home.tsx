@@ -108,7 +108,7 @@ export default function Home() {
           </motion.p>
 
           <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center gap-4">
-            <Link href="/contact">
+            <Link href="/consultation">
               <Button className="h-14 px-10 text-lg rounded-full bg-gradient-to-r from-primary to-purple-500" data-testid="button-start-project">
                 ابدأ مشروعك
                 <Zap className="mr-2 h-5 w-5" aria-hidden="true" />
@@ -438,7 +438,7 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >
-            <Link href="/contact">
+            <Link href="/consultation">
               <Button className="h-14 px-10 text-lg rounded-full bg-gradient-to-r from-primary to-purple-500" data-testid="button-book-consultation">
                 احجز استشارة مجانية
                 <Zap className="mr-2 h-5 w-5" aria-hidden="true" />

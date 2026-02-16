@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertMessageSchema, insertProjectSchema, insertServiceSchema, services, projects, messages } from './schema';
+import { insertMessageSchema, insertProjectSchema, insertServiceSchema, insertConsultationSchema, services, projects, messages, consultations } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -48,6 +48,17 @@ export const api = {
       input: insertMessageSchema,
       responses: {
         201: z.custom<typeof messages.$inferSelect>(),
+        400: errorSchemas.validation,
+      },
+    },
+  },
+  consultations: {
+    create: {
+      method: 'POST' as const,
+      path: '/api/consultations',
+      input: insertConsultationSchema,
+      responses: {
+        201: z.custom<typeof consultations.$inferSelect>(),
         400: errorSchemas.validation,
       },
     },

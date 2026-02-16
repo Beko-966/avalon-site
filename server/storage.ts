@@ -1,9 +1,10 @@
 import { db } from "./db";
 import {
-  services, projects, messages,
+  services, projects, messages, consultations,
   type Service, type InsertService,
   type Project, type InsertProject,
-  type Message, type InsertMessage
+  type Message, type InsertMessage,
+  type Consultation, type InsertConsultation
 } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
@@ -12,8 +13,8 @@ export interface IStorage {
   getProjects(): Promise<Project[]>;
   getProject(id: number): Promise<Project | undefined>;
   createMessage(message: InsertMessage): Promise<Message>;
+  createConsultation(consultation: InsertConsultation): Promise<Consultation>;
   
-  // Seeding/Admin methods
   createService(service: InsertService): Promise<Service>;
   createProject(project: InsertProject): Promise<Project>;
 }
@@ -45,6 +46,11 @@ export class DatabaseStorage implements IStorage {
   async createProject(insertProject: InsertProject): Promise<Project> {
     const [project] = await db.insert(projects).values(insertProject).returning();
     return project;
+  }
+
+  async createConsultation(insertConsultation: InsertConsultation): Promise<Consultation> {
+    const [consultation] = await db.insert(consultations).values(insertConsultation).returning();
+    return consultation;
   }
 }
 
