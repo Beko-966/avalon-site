@@ -32,7 +32,6 @@ export function Footer() {
             <ul className="space-y-3">
               <li><a href="/#about" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-footer-about">عن أولون</a></li>
               <li><a href="/#services" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-footer-services">خدماتنا</a></li>
-              <li><a href="/#works" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-footer-works">أعمالنا</a></li>
               <li><Link href="/contact" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-footer-contact">تواصل معنا</Link></li>
             </ul>
           </div>

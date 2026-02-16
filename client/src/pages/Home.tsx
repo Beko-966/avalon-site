@@ -4,7 +4,6 @@ import { Link } from "wouter";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { useProjects } from "@/hooks/use-projects";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -20,8 +19,6 @@ const staggerContainer = {
 };
 
 export default function Home() {
-  const { data: projects, isLoading: projectsLoading } = useProjects();
-
   return (
     <div className="min-h-screen bg-background overflow-hidden" dir="rtl">
       <Navbar />
@@ -264,14 +261,6 @@ export default function Home() {
               gradient="from-pink-500 to-rose-500"
               testId="card-service-optimization"
             />
-            <ServiceCard 
-              icon={<Bot className="w-6 h-6" />}
-              title="روبوتات الدردشة" 
-              titleEn="AI Chatbots"
-              description="روبوتات محادثة ذكية ترد على عملائك بالعربي ٢٤/٧ وتحولهم لمبيعات حقيقية."
-              gradient="from-violet-500 to-purple-500"
-              testId="card-service-chatbots"
-            />
           </div>
         </div>
       </section>
@@ -285,9 +274,9 @@ export default function Home() {
             viewport={{ once: true }}
             className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
           >
-            <div className="space-y-2" data-testid="stat-projects">
-              <h3 className="text-4xl md:text-5xl font-bold text-gradient-primary">+٥٠</h3>
-              <p className="text-muted-foreground">مشروع منفذ بـ AI</p>
+            <div className="space-y-2" data-testid="stat-clients">
+              <h3 className="text-4xl md:text-5xl font-bold text-gradient-primary">٩٠٪</h3>
+              <p className="text-muted-foreground">أتمتة بالذكاء الاصطناعي</p>
             </div>
             <div className="space-y-2" data-testid="stat-speed">
               <h3 className="text-4xl md:text-5xl font-bold text-gradient-primary">٣×</h3>
@@ -305,73 +294,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Works Section */}
-      <section id="works" className="py-24 px-4">
-        <div className="container mx-auto max-w-6xl">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mb-16 text-center"
-          >
-            /أعمالنا
-          </motion.h2>
-
-          <div className="space-y-8">
-            {projectsLoading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {[1, 2, 3].map(i => (
-                  <div key={i} className="h-80 rounded-3xl bg-card animate-pulse" />
-                ))}
-              </div>
-            ) : (
-              projects?.map((project, index) => (
-                <motion.div
-                  key={project.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="group relative bg-card rounded-3xl overflow-hidden border border-border/50 hover:border-primary/30 transition-all duration-500"
-                >
-                  <div className="grid grid-cols-1 lg:grid-cols-2">
-                    <div className="p-8 lg:p-12 flex flex-col justify-center">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm mb-4 w-fit">
-                        <Bot className="w-3 h-3" />
-                        AI-Powered
-                      </div>
-                      <h3 className="text-2xl md:text-3xl font-bold mb-4">{project.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed mb-6">{project.description}</p>
-                      {project.client && (
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <span>العميل:</span>
-                          <span className="text-foreground font-medium">{project.client}</span>
-                        </div>
-                      )}
-                    </div>
-                    <div className="relative h-64 lg:h-auto overflow-hidden">
-                      <img 
-                        src={project.imageUrl} 
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                  </div>
-                </motion.div>
-              ))
-            )}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link href="/portfolio">
-              <Button variant="outline" className="rounded-full px-8 h-12 text-lg" data-testid="button-view-portfolio">
-                شوف كل الأعمال
-                <ArrowUpLeft className="mr-2 h-5 w-5" aria-hidden="true" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* About Section */}
       <section id="about" className="py-24 px-4 bg-card/30">

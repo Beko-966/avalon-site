@@ -8,7 +8,6 @@ const links = [
   { href: "/", label: "الرئيسيّة" },
   { href: "/#about", label: "عن أولون" },
   { href: "/#services", label: "خدمات" },
-  { href: "/#works", label: "أعمال" },
   { href: "/contact", label: "تواصل" },
 ];
 
