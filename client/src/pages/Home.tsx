@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowUpLeft, ChevronDown, Cpu, Sparkles, Target, Zap, Brain, BarChart3, Bot, Users, Palette } from "lucide-react";
+import { ArrowUpLeft, ChevronDown, Cpu, Sparkles, Target, Zap, Brain, BarChart3, Bot, Users, Palette, ChevronUp } from "lucide-react";
+import { useState } from "react";
 import { Link } from "wouter";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -357,6 +358,58 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section id="faq" className="py-24 px-4">
+        <div className="container mx-auto max-w-3xl">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl font-bold mb-16 text-center"
+          >
+            /أسئلة شائعة
+          </motion.h2>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="space-y-4"
+          >
+            <FaqItem
+              question="وش يعني وكالة تسويق تعمل بالذكاء الاصطناعي؟"
+              answer="يعني نستخدم أدوات وتقنيات الذكاء الاصطناعي في ٩٠٪ من عملياتنا — من تحليل البيانات، إلى إنشاء المحتوى، إلى تحسين الحملات تلقائياً. الـ ١٠٪ الباقية هي خبرة فريقنا البشري اللي يضمن الجودة والإبداع."
+              testId="faq-item-1"
+            />
+            <FaqItem
+              question="هل الذكاء الاصطناعي يقدر يفهم السوق السعودي؟"
+              answer="بالتأكيد. نُدرّب أنظمتنا على بيانات السوق السعودي والخليجي، ونراعي الثقافة المحلية واللهجة والمناسبات. فريقنا السعودي يشرف على كل شي عشان نضمن إن المحتوى يناسب جمهورك."
+              testId="faq-item-2"
+            />
+            <FaqItem
+              question="كم تاخذ الحملة وقت عشان تبدأ تجيب نتائج؟"
+              answer="بفضل الذكاء الاصطناعي، نقدر نطلق حملتك خلال أيام بدل أسابيع. النتائج الأولية تبدأ تظهر خلال أول أسبوع، والنظام يتحسن تلقائياً مع الوقت."
+              testId="faq-item-3"
+            />
+            <FaqItem
+              question="هل تقدرون تصممون هوية بصرية كاملة؟"
+              answer="نعم، نصمم هويات بصرية متكاملة تشمل الشعار، الألوان، الخطوط، والقوالب. نستخدم AI لتحليل السوق والمنافسين ونصمم هوية فريدة تعكس شخصية علامتك التجارية."
+              testId="faq-item-4"
+            />
+            <FaqItem
+              question="كم تكلفة خدماتكم؟"
+              answer="أسعارنا تنافسية لأن AI يقلل التكاليف التشغيلية بنسبة ٤٠٪. نقدم باقات مرنة تناسب المشاريع الصغيرة والكبيرة. تواصل معنا للحصول على عرض سعر مخصص لاحتياجاتك."
+              testId="faq-item-5"
+            />
+            <FaqItem
+              question="كيف أقدر أتابع أداء حملاتي؟"
+              answer="نوفر لك لوحة تحكم ذكية تعرض أداء حملاتك لحظة بلحظة — مع تقارير أسبوعية وشهرية مفصلة. كل شي واضح وشفاف."
+              testId="faq-item-6"
+            />
+          </motion.div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-24 px-4 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-purple-500/20" />
@@ -396,6 +449,35 @@ export default function Home() {
       </section>
 
       <Footer />
+    </div>
+  );
+}
+
+function FaqItem({ question, answer, testId }: { question: string; answer: string; testId?: string }) {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <div 
+      className="bg-card border border-border/50 rounded-2xl overflow-hidden transition-all duration-300 hover:border-primary/30"
+      data-testid={testId}
+    >
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex items-center justify-between gap-4 p-6 text-right"
+        data-testid={testId ? `${testId}-toggle` : undefined}
+      >
+        <span className="text-lg font-semibold">{question}</span>
+        <span className="shrink-0 text-muted-foreground">
+          {isOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+        </span>
+      </button>
+      <motion.div
+        initial={false}
+        animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="overflow-hidden"
+      >
+        <p className="px-6 pb-6 text-muted-foreground leading-relaxed">{answer}</p>
+      </motion.div>
     </div>
   );
 }
